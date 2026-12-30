@@ -1,0 +1,82 @@
+{
+    "name": "ZNotes",
+    "short_name": "ZNotes",
+    "description": "ZNotes is a privacy-first personal knowledge management system, support fine-grained block-level reference and Markdown WYSIWYG.",
+    "lang": "en",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
+    "display": "fullscreen",
+    "display_override": [
+        "window-controls-overlay",
+        "fullscreen",
+        "standalone",
+        "minimal-ui",
+        "browser"
+    ],
+    "categories": [
+        "education",
+        "productivity",
+        "utilities"
+    ],
+    "icons": [
+        {
+            "src": "favicon.svg",
+            "type": "image/svg+xml",
+            "sizes": "any",
+            "purpose": "any"
+        },
+        {
+            "src": "icon-192.png",
+            "type": "image/png",
+            "sizes": "192x192",
+            "purpose": "any"
+        },
+        {
+            "src": "icon.png",
+            "type": "image/png",
+            "sizes": "512x512",
+            "purpose": "any"
+        },
+        {
+            "src": "maskable-512.png",
+            "type": "image/png",
+            "sizes": "512x512",
+            "purpose": "maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "ZNotes Desktop",
+            "description": "Desktop web side for ZNotes",
+            "url": "/stage/build/desktop/",
+            "icons": [
+                {
+                    "src": "icon-192.png",
+                    "type": "image/png",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "ZNotes Mobile",
+            "description": "Mobile web side for ZNotes",
+            "url": "/stage/build/mobile/",
+            "icons": [
+                {
+                    "src": "icon-192.png",
+                    "type": "image/png",
+                    "sizes": "192x192"
+                }
+            ]
+        }
+    ],
+    "protocol_handlers": [
+        {
+            "protocol": "web+znotes",
+            "url": "/?url=%s"
+        }
+    ],
+    "theme_color": "#111111",
+    "background_color": "#FAF7F0"
+}

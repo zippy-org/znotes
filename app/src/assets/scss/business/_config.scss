@@ -1,0 +1,1021 @@
+.config {
+  &__tab-wrap {
+    overflow: hidden;
+    box-sizing: border-box;
+    background-color: var(--b3-theme-background);
+    border-radius: 0 var(--b3-border-radius-b) var(--b3-border-radius-b) 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__tab-container {
+    overflow: auto;
+    box-sizing: border-box;
+    height: 100%;
+
+    &[data-name="keymap"] {
+      scrollbar-gutter: stable;
+    }
+
+    .b3-label:not(.b3-label--inner) {
+      margin: 0 16px;
+      padding: 16px 0;
+    }
+
+    label.b3-label:not(.b3-label--inner) {
+      cursor: pointer;
+    }
+
+    textarea.b3-text-field {
+      resize: vertical;
+    }
+
+  }
+
+  &-group {
+    margin: 24px;
+  }
+
+  &-title {
+    display: block;
+    margin: 24px 16px 16px 16px;
+    font-size: 15px;
+    font-weight: bold;
+  }
+
+  &-items {
+    background-color: var(--b3-theme-surface);
+    border-radius: var(--b3-border-radius-b);
+
+    .config-item.config-item--last-visible {
+      border-bottom: 0;
+    }
+
+    .b3-label__text {
+      font-size: 13px !important;
+    }
+  }
+
+  &-search-hidden {
+    display: none;
+  }
+
+  &-wrap {
+    align-items: center;
+  }
+
+  &-cloud-space {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+
+    &__body {
+      flex: 1 1 180px;
+      min-width: 0;
+    }
+
+    ul {
+      margin-left: 12px;
+    }
+
+    &--loading &__placeholder {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  &-wrap--range {
+    min-width: 0;
+
+    .config-range__mobile {
+      display: none;
+    }
+
+    .config-range__desktop {
+      flex-shrink: 0;
+      box-sizing: border-box;
+      max-width: 100%;
+      min-width: 0;
+    }
+  }
+
+  &-name {
+    font-size: 15px;
+  }
+
+  &__panel {
+    background-color: var(--b3-theme-background);
+    border-radius: var(--b3-border-radius-b);
+
+    & > .config__side {
+      user-select: none;
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      padding: 24px 12px;
+      box-sizing: border-box;
+      border-right: 1px solid var(--b3-border-color);
+
+      .config__tab-head {
+        flex-shrink: 0;
+        margin: 0 8px 8px 8px;
+      }
+
+      .config__tab-scroll {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        margin: 0 -12px 0 0;
+        padding-right: 2px;
+        scrollbar-gutter: stable;
+        list-style: none;
+        overflow-x: hidden;
+      }
+
+      .config__tab-title {
+        display: flex;
+        align-items: center;
+        height: 21px;
+        margin-bottom: 16px;
+        padding: 0 4px;
+      }
+
+      .b3-list-item {
+        line-height: 32px;
+        margin: 8px;
+
+        &__graphic {
+          padding: 0 6px 0 4px;
+        }
+      }
+    }
+  }
+
+  &-query {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px 16px;
+    margin-top: 8px;
+
+    label,
+    .label {
+      color: var(--b3-theme-on-surface);
+      align-items: center;
+    }
+  }
+
+  &-account__row-actions {
+    align-items: center;
+  }
+
+  &-account__profile {
+    align-items: center;
+    min-width: 0;
+  }
+
+  &-account__profile-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &-account__profile-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-width: 0;
+    column-gap: 8px;
+  }
+
+  &-account__profile-meta {
+    display: contents;
+  }
+
+  &-account__profile-name {
+    order: 1;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  &-account__profile-titles {
+    order: 2;
+    flex: 0 1 auto;
+    padding: 0;
+    align-self: center;
+    justify-content: flex-start;
+
+    .b3-chip {
+      gap: 4px;
+      margin: 2px 4px 2px 0;
+    }
+  }
+
+  &-account__profile-region {
+    order: 3;
+    flex: 1 1 100%;
+  }
+
+  &-account__profile-avatar {
+    height: 48px;
+    width: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid var(--b3-border-color);
+    background-color: var(--b3-theme-surface-lighter);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &-account__svg {
+    flex-wrap: wrap;
+
+    svg {
+      margin: 8px;
+      height: 16px;
+      width: 16px;
+    }
+  }
+
+  &-about__logo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    img {
+      height: 24px;
+      width: 24px;
+    }
+  }
+
+  &-assets {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    position: relative;
+
+    &__list {
+      overflow: auto;
+      flex: 1;
+    }
+
+    &__preview {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      flex: 1;
+      padding: 0 8px;
+      margin-top: 8px;
+    }
+  }
+
+  &-keymap {
+    &__key {
+      padding: 2px 4px;
+      font-family: var(--b3-font-family-kbd);
+      font-variant-emoji: text;
+      line-height: 1;
+      color: var(--b3-theme-on-surface);
+      vertical-align: middle;
+      background-color: var(--b3-theme-background);
+      border: solid 1px var(--b3-theme-surface-lighter);
+      border-radius: var(--b3-border-radius);
+      box-shadow: inset 0 -1px 0 var(--b3-theme-surface-lighter);
+      margin-left: 4px;
+      cursor: pointer;
+      height: 14px;
+      min-width: 17px;
+    }
+
+    .b3-list__panel .b3-text-field {
+      margin-left: 4px;
+    }
+
+    div.b3-list-item > .b3-list-item__text {
+      padding-left: 4px;
+      user-select: none;
+    }
+  }
+
+  &-bazaar {
+    &__panel {
+      height: 100%;
+      overflow: auto;
+      padding-bottom: 16px;
+      box-sizing: border-box;
+    }
+
+    &__title {
+      padding: 16px;
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    &__content {
+      margin: 1px 16px;
+    }
+
+    &__readme {
+      position: absolute;
+      transition: transform .2s cubic-bezier(0, 0, .2, 1) 0ms, opacity .3s cubic-bezier(0, 0, .2, 1) 0ms;
+      right: -100%;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--b3-theme-background);
+      display: flex;
+      padding: 16px 16px 16px 0;
+      box-sizing: border-box;
+      opacity: 0;
+      z-index: 3;
+      border-radius: var(--b3-border-radius-b);
+
+      &--show {
+        opacity: 1;
+        transform: translateX(-100%);
+      }
+
+      .item {
+        &__side {
+          text-align: center;
+          width: 260px;
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          overflow: auto;
+          padding: 0 16px;
+        }
+
+        &__readme {
+          margin-top: 24px;
+          position: relative;
+
+          table {
+            display: block;
+            max-width: 100%;
+            word-break: keep-all;
+          }
+        }
+
+        &__main {
+          flex: 1;
+          margin-left: 16px;
+          overflow: auto;
+        }
+
+        &__title {
+          font-size: 24px;
+          word-break: break-all;
+          color: var(--b3-theme-on-background);
+        }
+
+        &__img {
+          height: 96px;
+          width: 96px;
+          margin: 32px auto 32px;
+          border-radius: var(--b3-border-radius);
+          flex-shrink: 0;
+        }
+
+        &__preview {
+          width: 100%;
+          height: 50%;
+          background-position: center center;
+          background-repeat: no-repeat;
+          background-size: cover;
+          border-radius: var(--b3-border-radius);
+          margin-bottom: 32px;
+          cursor: pointer;
+          left: 0;
+          top: 0;
+          transition: var(--b3-transition);
+
+          &--fullscreen {
+            position: absolute;
+            z-index: 1;
+            height: 100%;
+            background-size: contain;
+            background-color: var(--b3-mask-background);
+          }
+        }
+      }
+    }
+  }
+}
+
+.config-about__logo {
+  display: flex;
+  align-items: center;
+}
+
+.config-about__motto {
+  color: var(--b3-theme-surface);
+  font-family: cursive;
+  cursor: default;
+}
+
+#configAccountPayment {
+  @media (max-width: 750px) {
+    .config-wrap > .fn__space {
+      display: block;
+    }
+  }
+
+  .ft__on-surface svg {
+    width: 16px !important;
+    height: 16px !important;
+    vertical-align: -3px;
+    margin-right: 4px;
+  }
+}
+
+#configAccountMain.config-wrap {
+  @media (max-width: 750px) {
+    .config-account__profile-meta {
+      display: block;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    .config-account__profile-main {
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+
+    .config-account__profile-titles {
+      flex: 1 1 0;
+      min-width: 0;
+      justify-content: flex-end;
+
+      .b3-chip {
+        margin: 2px 0 2px 4px;
+        max-width: 100%;
+      }
+    }
+
+    .config-account__profile-region {
+      flex: unset;
+    }
+
+    .config-account__row-actions {
+      margin-top: 8px;
+    }
+  }
+}
+
+#configAccountMain.config-account--login, .config-account--auth {
+  box-sizing: border-box;
+  max-width: 400px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 16px 0;
+}
+
+// 桌面端设置对话框：按 Notion 设置面板的尺寸、间距与配色排版（侧栏 240px，内容区居中 800px）
+.config__dialog {
+  --config-bg: #fff;
+  --config-side-bg: #f8f8f7;
+  --config-text: #37352f;
+  --config-text-secondary: #787774;
+  --config-side-text: #5f5e5b;
+  --config-side-text-active: #32302c;
+  --config-side-title: #91918e;
+  --config-divider: rgba(55, 53, 47, .09);
+  --config-hover: rgba(55, 53, 47, .06);
+  --config-active: rgba(55, 53, 47, .08);
+  --config-field: rgba(242, 241, 238, .6);
+  --config-search: rgba(55, 53, 47, .06);
+  --config-border: rgba(55, 53, 47, .16);
+  --config-toggle-off: rgba(135, 131, 120, .3);
+  --config-blue: #2383e2;
+  --config-close-bg: rgba(55, 53, 47, .06);
+  --config-icon: #91918e;
+  --config-font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif;
+
+  position: relative;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  min-width: min(720px, calc(100vw - 32px));
+  margin-top: 36px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--config-bg);
+  box-shadow: 0 0 0 1px var(--config-divider), 0 12px 32px rgba(15, 15, 15, .2);
+  font-family: var(--config-font);
+  color: var(--config-text);
+
+  .b3-dialog__body {
+    background-color: var(--config-bg);
+  }
+
+  .config__panel {
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    border-radius: 0;
+    background-color: var(--config-bg);
+
+    & > .config__side {
+      width: 240px;
+      flex-shrink: 0;
+      padding: 6px 6px 12px;
+      border-right: 0;
+      background-color: var(--config-side-bg);
+
+      .config__tab-head {
+        position: relative;
+        margin: 0;
+      }
+
+      .config__tab-scroll {
+        margin: 0;
+        padding: 0;
+        scrollbar-gutter: auto;
+      }
+
+      .config__side-section ul {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 1px 0;
+      }
+
+      .b3-list-item {
+        height: 28px;
+        line-height: 28px;
+        margin: 0 3px 0 1px;
+        padding: 0 10px;
+        border-radius: 6px;
+        font-size: 14px;
+        color: var(--config-side-text);
+
+        &:hover {
+          background-color: var(--config-hover);
+        }
+
+        &__graphic {
+          width: 18px;
+          height: 18px;
+          padding: 0;
+          margin-right: 8px;
+          color: var(--config-side-text);
+        }
+
+        &__text {
+          font-size: 14px;
+          color: inherit;
+        }
+
+        &--focus {
+          background-color: var(--config-active);
+          color: var(--config-side-text-active);
+
+          .b3-list-item__graphic {
+            color: var(--config-side-text-active);
+          }
+        }
+      }
+    }
+  }
+
+  .config__search-icon {
+    position: absolute;
+    left: 10px;
+    top: 7px;
+    width: 16px;
+    height: 16px;
+    color: var(--config-side-title);
+    pointer-events: none;
+  }
+
+  .config__tab-head .b3-text-field {
+    height: 30px;
+    padding: 0 10px 0 36px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 30px;
+    color: var(--config-text);
+    background-color: var(--config-search);
+    box-shadow: none;
+
+    &:focus {
+      box-shadow: inset 0 0 0 2px var(--config-blue);
+    }
+
+    &::placeholder {
+      color: var(--config-side-title);
+    }
+  }
+
+  .config__side-section {
+    padding-top: 12px;
+  }
+
+  .config__side-title {
+    height: 28px;
+    line-height: 26px;
+    padding: 0 9px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--config-side-title);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .config__close {
+    position: absolute;
+    top: 10.5px;
+    right: 10.5px;
+    z-index: 4;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--config-close-bg);
+    color: var(--config-icon);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // iconClose 的叉号占视图框的一半，22px 图标即 11px 叉号
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    &:hover {
+      background-color: var(--config-active);
+      color: var(--config-text);
+    }
+  }
+
+  .config__tab-wrap {
+    border-radius: 0;
+    background-color: var(--config-bg);
+  }
+
+  .config__tab-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-gutter: stable both-edges;
+
+    .b3-label:not(.b3-label--inner) {
+      margin: 0;
+      padding: 12px 0;
+    }
+  }
+
+  .config__page {
+    box-sizing: content-box;
+    max-width: 800px;
+    min-height: calc(100% - 36px);
+    margin: 0 auto;
+    padding: 36px 60px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .config__page-header {
+    margin-bottom: 44px;
+  }
+
+  .config__page-title {
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 600;
+    color: var(--config-text);
+  }
+
+  .config__page-desc {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--config-text);
+  }
+
+  .config__tab-body {
+    flex: 1;
+    padding-bottom: 48px;
+  }
+
+  // 面板型页面（集市、快捷键、资源）占满剩余高度并自行滚动
+  .config__tab-container[data-name="bazaar"],
+  .config__tab-container[data-name="keymap"],
+  .config__tab-container[data-name="assets"] {
+    .config__page {
+      height: calc(100% - 36px);
+    }
+
+    .config__tab-body {
+      min-height: 0;
+      padding-bottom: 0;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  .config-group {
+    margin: 36px 0 0;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  .config-title {
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--config-divider);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--config-text);
+  }
+
+  .config-items {
+    margin-top: 5px;
+    background-color: transparent;
+    border-radius: 0;
+
+    .config-item {
+      border-bottom: 0;
+      align-items: center;
+    }
+
+    .b3-label__text {
+      margin-top: 4px;
+      font-size: 13px !important;
+      line-height: 18px;
+      color: var(--config-text-secondary);
+    }
+  }
+
+  // 组合行（stack）中的说明行与长段说明使用次要文字
+  .config-items .config-item .fn__flex > .ft__on-surface.fn__flex-1,
+  .config-items .b3-label--inner {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--config-text-secondary);
+  }
+
+  // 面板内的二级页签：Notion 下划线样式
+  .layout-tab-bar {
+    min-height: 36px;
+    height: 36px;
+    margin-bottom: 12px;
+    padding: 0;
+    border-bottom: 1px solid var(--config-divider);
+    background-color: transparent;
+
+    .item {
+      flex: 0 0 auto;
+      height: 36px;
+      margin: 0 20px 0 0;
+      padding: 0 2px;
+      border-radius: 0;
+      background-color: transparent;
+      color: var(--config-text-secondary);
+      box-shadow: none;
+
+      .item__text {
+        max-width: none;
+        padding: 0;
+        overflow: visible;
+        font-size: 14px;
+        color: inherit;
+      }
+
+      .fn__flex-1 {
+        display: none;
+      }
+
+      &:hover {
+        background-color: transparent;
+        color: var(--config-text);
+      }
+
+      &--focus {
+        color: var(--config-text);
+        box-shadow: inset 0 -2px 0 var(--config-text);
+
+        &::after {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .config-assets .b3-button,
+  .config-keymap .b3-button {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--config-text);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--config-border);
+
+    svg {
+      display: none;
+    }
+
+    &:hover,
+    &:focus {
+      background-color: var(--config-hover);
+    }
+  }
+
+  .config-about__icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 12px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .config-name {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--config-text);
+  }
+
+  .config-item > .fn__space {
+    width: 24px;
+    flex-shrink: 0;
+  }
+
+  .ft__on-surface {
+    color: var(--config-text-secondary);
+  }
+
+  // 开关：30×18，开启为 Notion 蓝
+  .b3-switch {
+    width: 30px;
+    height: 18px;
+    border: 0;
+    border-radius: 9px;
+    background-color: var(--config-toggle-off);
+    transition: background-color 200ms ease;
+
+    &::after {
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: #fff;
+      box-shadow: 0 1px 2px rgba(15, 15, 15, .2);
+      transform: none;
+      transition: transform 200ms ease;
+    }
+
+    &::before {
+      display: none !important;
+    }
+
+    &:checked {
+      background-color: var(--config-blue);
+
+      &::after {
+        background-color: #fff;
+        transform: translateX(12px);
+      }
+    }
+  }
+
+  // 下拉框：自适应宽度的按钮样式，渐变绘制向下箭头
+  .b3-select {
+    flex-shrink: 0;
+    width: auto;
+    min-width: 0;
+    max-width: 260px;
+    height: 28px;
+    padding: 0 26px 0 10px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 28px;
+    color: var(--config-text);
+    background-color: transparent;
+    background-image: linear-gradient(45deg, transparent 50%, var(--config-text-secondary) 50%), linear-gradient(135deg, var(--config-text-secondary) 50%, transparent 50%);
+    background-position: calc(100% - 13px) 12px, calc(100% - 9px) 12px;
+    background-size: 4px 4px, 4px 4px;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 0 1px var(--config-border);
+    appearance: none;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--config-hover);
+    }
+
+    &:focus {
+      box-shadow: inset 0 0 0 2px var(--config-blue);
+    }
+  }
+
+  // 输入框
+  .config-items .b3-text-field,
+  .config-query .b3-text-field {
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--config-text);
+    background-color: var(--config-field);
+    box-shadow: inset 0 0 0 1px var(--config-border);
+
+    &:focus {
+      box-shadow: inset 0 0 0 2px var(--config-blue);
+    }
+  }
+
+  .config-items input.b3-text-field.fn__size200 {
+    width: 200px;
+  }
+
+  // 次要按钮
+  .config-items .b3-button {
+    width: auto;
+    min-width: 0;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 28px;
+    color: var(--config-text);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--config-border);
+
+    svg {
+      display: none;
+    }
+
+    &:hover,
+    &:focus {
+      background-color: var(--config-hover);
+      box-shadow: inset 0 0 0 1px var(--config-border);
+    }
+
+    &--error {
+      color: #eb5757;
+    }
+  }
+
+  .config-query {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 4px 24px;
+    margin-top: 12px;
+
+    label,
+    .label {
+      min-height: 28px;
+      font-size: 14px;
+      color: var(--config-text);
+    }
+
+    .svg {
+      color: var(--config-text-secondary);
+    }
+  }
+}
+
+html[data-theme-mode="dark"] .config__dialog {
+  --config-bg: #191919;
+  --config-side-bg: #202020;
+  --config-text: #f0efed;
+  --config-text-secondary: #afadab;
+  --config-side-text: #bfbfbd;
+  --config-side-text-active: #f1f1ef;
+  --config-side-title: #7f807b;
+  --config-divider: rgba(255, 255, 255, .086);
+  --config-hover: rgba(255, 255, 255, .055);
+  --config-active: rgba(255, 255, 255, .058);
+  --config-field: rgba(255, 255, 255, .055);
+  --config-search: rgba(255, 255, 255, .107);
+  --config-border: rgba(255, 255, 255, .094);
+  --config-toggle-off: rgba(255, 255, 255, .24);
+  --config-close-bg: rgba(255, 255, 255, .04);
+  --config-icon: #9b9b99;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .13), 0 12px 32px rgba(0, 0, 0, .5);
+}

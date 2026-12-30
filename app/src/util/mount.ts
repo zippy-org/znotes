@@ -1,0 +1,224 @@
+import {Constants} from "../constants";
+import {showMessage} from "../dialog/message";
+import {isMobile} from "./functions";
+import {fetchPost, fetchSyncPost} from "./fetch";
+import {Dialog} from "../dialog";
+import {getOpenNotebookCount} from "./pathName";
+import {replaceFileName, validateName} from "../editor/rename";
+import {setStorageVal} from "../protyle/util/compatibility";
+import {openFileById} from "../editor/util";
+import {openMobileFileById} from "../mobile/editor";
+import {App} from "../index";
+
+export const fetchNewDailyNote = (app: App, notebook: string) => {
+    fetchPost("/api/filetree/createDailyNote", {
+        notebook,
+        app: Constants.ZNOTES_APPID,
+    }, (response) => {
+        /// #if MOBILE
+        openMobileFileById(app, response.data.id, [Constants.CB_GET_SCROLL, Constants.CB_GET_FOCUS]);
+        /// #else
+        openFileById({app, id: response.data.id, action: [Constants.CB_GET_SCROLL, Constants.CB_GET_FOCUS]});
+        /// #endif
+    });
+};
+
+export const newDailyNote = (app: App) => {
+    const exit = window.znotes.dialogs.find(item => {
+        if (item.element.getAttribute("data-key") === Constants.DIALOG_DIALYNOTE) {
+            item.destroy();
+            return true;
+        }
+    });
+    if (exit) {
+        return;
+    }
+    const openCount = getOpenNotebookCount();
+    if (openCount === 0) {
+        showMessage(window.znotes.languages.newFileTip);
+        return;
+    }
+    if (openCount === 1) {
+        let notebookId = "";
+        window.znotes.notebooks.find(item => {
+            if (!item.closed) {
+                notebookId = item.id;
+            }
+        });
+        fetchNewDailyNote(app, notebookId);
+        return;
+    }
+    const localNotebookId = window.znotes.storage[Constants.LOCAL_DAILYNOTEID];
+    const localNotebookIsOpen = window.znotes.notebooks.find((item) => {
+        if (item.id === localNotebookId && !item.closed) {
+            return true;
+        }
+    });
+    if (localNotebookId && localNotebookIsOpen && !isMobile()) {
+        fetchNewDailyNote(app, localNotebookId);
+    } else {
+        let optionsHTML = "";
+        window.znotes.notebooks.forEach(item => {
+            if (!item.closed) {
+                optionsHTML += `<option value="${item.id}">${item.name}</option>`;
+            }
+        });
+        const dialog = new Dialog({
+            positionId: Constants.DIALOG_DIALYNOTE,
+            title: window.znotes.languages.plsChoose,
+            content: `<div class="b3-dialog__content">
+    <select class="b3-select fn__block">${optionsHTML}</select>
+</div>
+<div class="b3-dialog__action">
+    <button class="b3-button b3-button--cancel">${window.znotes.languages.cancel}</button><div class="fn__space"></div>
+    <button class="b3-button b3-button--text">${window.znotes.languages.confirm}</button>
+</div>`,
+            width: isMobile() ? "92vw" : "520px",
+        });
+        dialog.element.setAttribute("data-key", Constants.DIALOG_DIALYNOTE);
+        const btnsElement = dialog.element.querySelectorAll(".b3-button");
+        const selectElement = dialog.element.querySelector(".b3-select") as HTMLSelectElement;
+        selectElement.value = localNotebookId;
+        btnsElement[0].addEventListener("click", () => {
+            dialog.destroy();
+        });
+        btnsElement[1].addEventListener("click", () => {
+            const notebook = selectElement.value;
+            window.znotes.storage[Constants.LOCAL_DAILYNOTEID] = notebook;
+            setStorageVal(Constants.LOCAL_DAILYNOTEID, window.znotes.storage[Constants.LOCAL_DAILYNOTEID]);
+            fetchNewDailyNote(app, notebook);
+            dialog.destroy();
+        });
+    }
+};
+
+export const newNotebook = () => {
+    const dialog = new Dialog({
+        title: window.znotes.languages.newNotebook,
+        content: `<div class="b3-dialog__content">
+    <input placeholder="${window.znotes.languages.notebookName}" class="b3-text-field fn__block">
+</div>
+<div class="b3-dialog__action">
+    <button class="b3-button b3-button--cancel">${window.znotes.languages.cancel}</button><div class="fn__space"></div>
+    <button class="b3-button b3-button--text">${window.znotes.languages.confirm}</button>
+</div>`,
+        width: isMobile() ? "92vw" : "520px"
+    });
+    dialog.element.setAttribute("data-key", Constants.DIALOG_CREATENOTEBOOK);
+    const btnsElement = dialog.element.querySelectorAll(".b3-button");
+    dialog.bindInput(dialog.element.querySelector("input"), () => {
+        btnsElement[1].dispatchEvent(new CustomEvent("click"));
+    });
+    btnsElement[0].addEventListener("click", () => {
+        dialog.destroy();
+    });
+    btnsElement[1].addEventListener("click", () => {
+        let name = dialog.element.querySelector("input").value;
+        if (!validateName(name)) {
+            return false;
+        }
+        name = replaceFileName(name);
+        fetchPost("/api/notebook/createNotebook", {
+            name
+        });
+        dialog.destroy();
+    });
+};
+
+export const newEncryptedNotebook = () => {
+    // 先检查加密功能是否已启用；未启用则提示去设置页启用
+    fetchPost("/api/notebook/getEncryptedNotebookStatus", {}, (response) => {
+        if (!response.data.enabled) {
+            showMessage(window.znotes.languages.encryptedNotebookTip, 6000);
+            return;
+        }
+        const dialog = new Dialog({
+            title: window.znotes.languages.newEncryptedNotebook,
+            content: `<div class="b3-dialog__content">
+    <input placeholder="${window.znotes.languages.notebookName}" class="b3-text-field fn__block">
+    <div class="fn__hr"></div>
+    <input type="password" placeholder="${window.znotes.languages.masterPassword}" class="b3-text-field fn__block">
+    <div class="fn__hr--b"></div>
+    <div>${window.znotes.languages.encryptedNotebookRiskTip}</div>
+</div>
+<div class="b3-dialog__action">
+    <button class="b3-button b3-button--cancel">${window.znotes.languages.cancel}</button><div class="fn__space"></div>
+    <button class="b3-button b3-button--text">${window.znotes.languages.confirm}</button>
+</div>`,
+            width: isMobile() ? "92vw" : "520px"
+        });
+        const btnsElement = dialog.element.querySelectorAll(".b3-button");
+        const inputs = dialog.element.querySelectorAll("input");
+        dialog.bindInput(inputs[0], () => {
+            btnsElement[1].dispatchEvent(new CustomEvent("click"));
+        });
+        btnsElement[0].addEventListener("click", () => {
+            dialog.destroy();
+        });
+        btnsElement[1].addEventListener("click", async () => {
+            const name = inputs[0].value;
+            const password = inputs[1].value;
+            if (!validateName(name)) {
+                return false;
+            }
+            if (!password) {
+                showMessage(window.znotes.languages.masterPassword);
+                return false;
+            }
+            btnsElement[1].disabled = true;
+            const response = await fetchSyncPost("/api/notebook/createEncryptedNotebook", {
+                name: replaceFileName(name),
+                password
+            });
+            if (response.code === 0) {
+                // createEncryptedNotebook 内核已原子完成创建+挂载，无需再单独 openNotebook
+                dialog.destroy();
+            } else {
+                btnsElement[1].disabled = false;
+            }
+        });
+    });
+};
+
+export const openEncryptedNotebook = (app: App, notebookId: string, name: string) => {
+    const dialog = new Dialog({
+        title: window.znotes.languages.unlockEncryptedNotebook.replace("${x}", name),
+        content: `<div class="b3-dialog__content">
+    <input type="password" placeholder="${window.znotes.languages.masterPassword}" class="b3-text-field fn__block">
+    <div class="fn__hr--b"></div>
+    <div>${window.znotes.languages.encryptedNotebookRiskTip}</div>
+</div>
+<div class="b3-dialog__action">
+    <button class="b3-button b3-button--cancel">${window.znotes.languages.cancel}</button><div class="fn__space"></div>
+    <button class="b3-button b3-button--text">${window.znotes.languages.confirm}</button>
+</div>`,
+        width: isMobile() ? "92vw" : "520px"
+    });
+    const btnsElement = dialog.element.querySelectorAll(".b3-button");
+    const inputElement = dialog.element.querySelector("input");
+    dialog.bindInput(inputElement, () => {
+        btnsElement[1].dispatchEvent(new CustomEvent("click"));
+    });
+    btnsElement[0].addEventListener("click", () => {
+        dialog.destroy();
+    });
+    btnsElement[1].addEventListener("click", async () => {
+        const password = inputElement.value;
+        if (!password) {
+            return false;
+        }
+        btnsElement[1].disabled = true;
+        // 原子化解锁并挂载：UnlockBox 成功后立即 Mount，Mount 失败则后端自动 LockBox 回滚，避免 DEK 残留
+        const response = await fetchSyncPost("/api/notebook/unlockAndOpenNotebook", {
+            notebook: notebookId,
+            password
+        });
+        if (response.code === 0) {
+            dialog.destroy();
+        } else {
+            btnsElement[1].disabled = false;
+            inputElement.value = "";
+            inputElement.focus();
+        }
+    });
+};

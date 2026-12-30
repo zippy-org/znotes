@@ -1,0 +1,8 @@
+ZNotes
+Licensed under the GNU Affero General Public License, version 3 (see LICENSE).
+
+ZNotes is a modified version of software originally developed by
+Yunnan Liandi Technology Co., Ltd. (b3log.org).
+Portions Copyright (c) 2020-present, b3log.org.
+
+The libraries under kernel/lib keep their own LICENSE files and copyright notices.
